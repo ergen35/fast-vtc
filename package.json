@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev website",
+    "dev": "next dev website -p 3000 -H 0.0.0.0",
     "build": "next build website",
-    "start": "next start website",
+    "start": "next start website -p 3000 -H 0.0.0.0",
     "lint": "eslint -c website/eslint.config.mjs website",
     "clean": "next clean website"
   },
