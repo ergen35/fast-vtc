@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FFB300;
+  --color-on-primary: #111827;
+  --color-primary-dark: #FF8F00;
+  --color-primary-text: #92400E;
+  --color-on-primary-dark: #111827;
+  --color-primary-container: #FEF3C7;
+  --color-on-primary-container: #111827;
+  --color-secondary: #111827;
+  --color-on-secondary: #FFFFFF;
+  --color-success: #059669;
+  --color-danger: #DC2626;
+  --color-on-danger: #FFFFFF;
+  --color-warning: #F97316;
+  --color-info: #1D4ED8;
+  --color-fast-ink-700: #374151;
+  --color-fast-ink-400: #9CA3AF;
+  --color-light-surface: #F9FAFB;
+  --color-light-on-surface: #111827;
+  --color-light-on-surface-variant: #374151;
+  --color-light-surface-container-low: #FFFFFF;
+  --color-light-surface-container: #F3F4F6;
+  --color-light-outline: #D1D5DB;
+  --color-light-outline-variant: #E5E7EB;
+  --color-dark-surface: #111827;
+  --color-dark-on-surface: #F9FAFB;
+  --color-dark-on-surface-variant: #D1D5DB;
+  --color-dark-surface-container: #18181B;
+  --color-dark-outline: #374151;
+
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

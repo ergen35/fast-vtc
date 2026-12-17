@@ -1,0 +1,6 @@
+{
+  "name": "Fast — Mobilité urbaine Zem & Taxi",
+  "description": "Mobilité urbaine sûre, transparente et digitalisée en Afrique de l'Ouest. Commandez un Zem ou un Taxi en FCFA et payez par Mobile Money.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

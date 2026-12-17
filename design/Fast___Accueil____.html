@@ -1,0 +1,596 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast — Mobilité urbaine Zem &amp; Taxi en Afrique de l&#39;Ouest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5457967d579a24a6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB300',
+        'on-primary': '#111827',
+        'primary-dark': '#FF8F00',
+        'on-primary-dark': '#111827',
+        'primary-container': '#FEF3C7',
+        'on-primary-container': '#111827',
+        'secondary': '#111827',
+        'on-secondary': '#FFFFFF',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'warning': '#F97316',
+        'on-warning': '#111827',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'fast-amber-500': '#FFB300',
+        'fast-amber-700': '#FF8F00',
+        'fast-amber-100': '#FEF3C7',
+        'fast-ink-900': '#111827',
+        'fast-ink-700': '#374151',
+        'fast-ink-400': '#9CA3AF',
+        'light-surface': '#F9FAFB',
+        'light-on-surface': '#111827',
+        'light-on-surface-variant': '#374151',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#F3F4F6',
+        'light-outline': '#D1D5DB',
+        'light-outline-variant': '#E5E7EB',
+        'dark-surface': '#111827',
+        'dark-on-surface': '#F9FAFB',
+        'dark-on-surface-variant': '#D1D5DB',
+        'dark-surface-container': '#18181B',
+        'dark-outline': '#374151',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'sheet': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header (Navigation principale) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-lg md:px-xl h-20 flex items-center justify-between gap-lg">
+        <!-- Logo Fast -->
+        <a href="#accueil" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M13 2L4 14H11L10 22L20 10H13L13 2Z" fill="currentColor"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tracking-tight">Fast</span>
+        </a>
+
+        <!-- Liens de navigation -->
+        <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-xl">
+          <a href="#fonctionnement" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Fonctionnement</a>
+          <a href="#champions" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Devenir Champion</a>
+          <a href="#partenaires" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Partenaires</a>
+          <a href="#securite" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Sécurité</a>
+          <a href="#a-propos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">À propos</a>
+        </nav>
+
+        <!-- Sélecteur Pays / Ville + CTA Principal -->
+        <div class="flex items-center gap-md">
+          <div class="hidden sm:flex items-center gap-xs bg-light-surface-container border border-light-outline-variant rounded-md px-md py-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">location_on</span>
+            <label for="city-selector" class="sr-only">Choisir la ville</label>
+            <select id="city-selector" class="bg-transparent border-none p-0 pr-lg font-label text-label-lg text-light-on-surface focus:ring-0 cursor-pointer">
+              <option value="cotonou">Cotonou (Bénin)</option>
+              <option value="abidjan">Abidjan (Côte d&#39;Ivoire)</option>
+              <option value="dakar">Dakar (Sénégal)</option>
+              <option value="lome">Lomé (Togo)</option>
+              <option value="ouaga">Ouagadougou (Burkina Faso)</option>
+            </select>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a href="#telecharger" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-md bg-primary text-on-primary hover:bg-primary-dark transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Télécharger l&#39;app</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="accueil" class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-lg md:px-xl py-section md:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-xl">
+            <div class="flex items-center gap-sm">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Actif en zone UEMOA • Zem &amp; Taxi</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-lg">
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Déplacez-vous vite et en toute sécurité, en Zem ou en Taxi.</h1>
+
+              <!-- COMPONENT: typography-body -->
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">Commandez votre trajet en quelques secondes, connaissez le prix en FCFA avant de monter et payez par Mobile Money sans négociation.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-lg">
+              <!-- COMPONENT: button-primary -->
+              <a href="#telecharger" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded-md bg-primary text-on-primary hover:bg-primary-dark active:scale-[0.98] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Commander avec Fast Taxi</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#champions" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded-md bg-secondary text-on-secondary hover:bg-fast-ink-700 active:scale-[0.98] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Rouler avec Fast Champions</span>
+              </a>
+            </div>
+
+            <!-- Indicateurs clés de confiance -->
+            <div class="grid grid-cols-3 gap-lg pt-lg border-t border-light-outline-variant">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">100 %</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Chauffeurs vérifiés KYC</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">~3 min</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Approche moyenne en ville</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">24/7</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Bouton SOS supervisé</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-sheet overflow-hidden border border-light-outline-variant bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiOksd-cP0Z2DRmqG26mgAdvxwKpvrbKFjsb3gOllfvxtekBlY-rw_cwDhys60v1LiUyG_n-XDfE70VuqcxKC6g6RCYwiq3Ek7ShVLqSUJdXy_0fJIrpLqxKKhgQyD2lcDr5EgIhvR90WaVRU1Ei-_hLrQI6SvlcUQ_Wyd9w6Bm0BONXJGT4MUfwEXkuDvMm1UfM6lKygp_r4nyrHUolnh_qmV_m0DstAej45K5qrylz6HmX0uJsba8Knt25Q" alt="Un Taxi Fast jaune et noir et un conducteur Fast Zem avec casque jaune en ville" class="w-full h-[380px] md:h-[460px] object-cover" data-stitch-original-src="195be7cb7579b090===../../images/fast_hero_vehicles.jpg">
+              <div class="p-lg bg-light-surface-container-low border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">route</span>
+                  </span>
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Carrefour Étoile Rouge → Ganhi</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tarif fixe affiché avant la course</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-sm">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums bg-primary-container text-on-primary-container px-md py-xs rounded-full">Zem 450 FCFA</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-secondary tabular-nums bg-secondary px-md py-xs rounded-full">Taxi 1 500 FCFA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Nos Deux Solutions -->
+      <section class="max-w-7xl mx-auto px-lg md:px-xl py-section md:py-section-lg flex flex-col gap-2xl">
+        <div class="flex flex-col gap-sm max-w-2xl">
+          <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Nos deux solutions de mobilité</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Choisissez le véhicule adapté à votre trajet, à votre budget et au trafic du moment.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
+          <!-- Fast Zem -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-xl">
+            <div class="flex flex-col gap-lg">
+              <header class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <div class="w-12 h-12 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">two_wheeler</span>
+                  </div>
+                  <div>
+                    <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Fast Zem</h3>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">1 passager • Casque fourni</p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums bg-primary-container text-on-primary-container px-md py-xs rounded-full">Dès 300 FCFA</span>
+              </header>
+              <div class="flex flex-col gap-md">
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Rapide et agile dans les embouteillages aux heures de pointe. Votre conducteur porte une chasuble numérotée et vous fournit un casque propre.</p>
+                <ul class="flex flex-col gap-sm">
+                  <li class="flex items-center gap-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+                    <span>Casque passager obligatoire et fourni</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+                    <span>Idéal pour les trajets courts et les marchés</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <footer class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Approche ~2 à 4 min</span>
+              <a href="#telecharger" class="inline-flex items-center gap-xs font-label text-label-lg text-light-on-surface hover:text-primary-dark transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Commander un Zem</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Fast Taxi -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-xl">
+            <div class="flex flex-col gap-lg">
+              <header class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <div class="w-12 h-12 rounded-md bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">local_taxi</span>
+                  </div>
+                  <div>
+                    <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Fast Taxi</h3>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">1 à 4 passagers • Climatisé</p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums bg-light-surface-container px-md py-xs rounded-full">Dès 1 000 FCFA</span>
+              </header>
+              <div class="flex flex-col gap-md">
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Confort et climatisation pour vos trajets quotidiens, déplacements professionnels, sorties en groupe ou transferts avec bagages.</p>
+                <ul class="flex flex-col gap-sm">
+                  <li class="flex items-center gap-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+                    <span>Véhicules inspectés et climatisés</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+                    <span>Coffre spacieux pour vos courses et bagages</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <footer class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Approche ~4 à 7 min</span>
+              <a href="#telecharger" class="inline-flex items-center gap-xs font-label text-label-lg text-light-on-surface hover:text-primary-dark transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Commander un Taxi</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Comment ça marche (Aperçu) -->
+      <section id="fonctionnement" class="bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-lg md:px-xl py-section md:py-section-lg flex flex-col gap-2xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+            <div class="flex flex-col gap-sm max-w-2xl">
+              <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Comment ça marche</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Trois étapes simples pensées pour les repères locaux et les paiements en monnaie locale.</p>
+            </div>
+            <a href="#fonctionnement" class="inline-flex items-center gap-xs font-label text-label-lg text-info hover:underline">
+              <span>Voir le guide complet</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+            <article class="h-full bg-light-surface border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+              <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">pin_drop</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">1. Indiquez votre destination</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Recherchez par nom de rue, carrefour ou marché connu, ou placez directement votre repère sur la carte.</p>
+            </article>
+
+            <article class="h-full bg-light-surface border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+              <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">commute</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">2. Choisissez Zem ou Taxi</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Comparez le temps d&#39;approche et le tarif exact en FCFA avant de confirmer votre véhicule.</p>
+            </article>
+
+            <article class="h-full bg-light-surface border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+              <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">3. Payez en FCFA et suivez</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Réglez via MTN MoMo, Moov Money, Wave, Orange Money ou espèces, et partagez votre trajet en direct.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Pourquoi choisir Fast ? -->
+      <section id="securite" class="max-w-7xl mx-auto px-lg md:px-xl py-section md:py-section-lg flex flex-col gap-2xl">
+        <div class="flex flex-col gap-sm max-w-2xl">
+          <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Pourquoi choisir Fast ?</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Des garanties concrètes pour chaque course, de jour comme de nuit.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-xl shadow-sm flex flex-col gap-md">
+            <header class="flex items-center gap-md">
+              <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">sell</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Tarifs transparents sans négociation</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Calcul clair prise en charge + distance</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Le montant affiché en FCFA lors de la commande reste garanti à l&#39;arrivée, sans marchandage.</p>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-xl shadow-sm flex flex-col gap-md">
+            <header class="flex items-center gap-md">
+              <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified_user</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Chauffeurs vérifiés (KYC)</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Enrôlement physique en bureau local</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Pièce d&#39;identité, permis, carte grise, assurance et n° de chasuble sont contrôlés avant toute activation.</p>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-xl shadow-sm flex flex-col gap-md">
+            <header class="flex items-center gap-md">
+              <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">payments</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Paiement local simplifié</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mobile Money &amp; portefeuille intégré</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Rechargez votre portefeuille ou payez directement via MTN MoMo, Moov Money, Wave et Orange Money.</p>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-xl shadow-sm flex flex-col gap-md">
+            <header class="flex items-center gap-md">
+              <div class="w-12 h-12 rounded-md bg-danger text-on-danger flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">sos</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Bouton SOS &amp; suivi en direct</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Supervision 24/7 et lien de partage</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Envoyez un lien de suivi navigateur à un proche sans qu&#39;il ait besoin d&#39;installer l&#39;application.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Bandeau Recrutement Chauffeurs -->
+      <section id="champions" class="max-w-7xl mx-auto px-lg md:px-xl pb-section md:pb-section-lg">
+        <div class="bg-secondary text-on-secondary rounded-sheet p-2xl md:p-section grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-8 flex flex-col gap-md">
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container w-fit font-label text-label-sm">Fast Champions • Zem &amp; Taxi</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-secondary text-balance">Roulez avec Fast et augmentez vos revenus quotidiens.</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-prose">Horaires libres, courses régulières sans maraude à vide, primes de performance et retraits rapides vers votre compte Mobile Money.</p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <!-- COMPONENT: button-primary -->
+            <a href="#telecharger" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[52px] px-2xl py-md rounded-md bg-primary text-on-primary hover:bg-primary-dark active:scale-[0.98] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-secondary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Devenir Fast Champion</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Nos Partenaires -->
+      <section id="partenaires" class="bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-lg md:px-xl py-2xl flex flex-col gap-lg">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant text-center">Écosystème de paiement, flottes &amp; partenaires institutionnels</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-md">
+            <div class="bg-light-surface border border-light-outline-variant rounded-md px-lg py-md flex items-center justify-center font-headline text-headline-md text-light-on-surface">MTN MoMo</div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md px-lg py-md flex items-center justify-center font-headline text-headline-md text-light-on-surface">Moov Money</div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md px-lg py-md flex items-center justify-center font-headline text-headline-md text-light-on-surface">Wave</div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md px-lg py-md flex items-center justify-center font-headline text-headline-md text-light-on-surface">Orange Money</div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md px-lg py-md flex items-center justify-center font-headline text-headline-md text-light-on-surface">Flottes UEMOA</div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md px-lg py-md flex items-center justify-center font-headline text-headline-md text-light-on-surface">Syndicats Zem</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Zone de Téléchargement -->
+      <section id="telecharger" class="max-w-7xl mx-auto px-lg md:px-xl py-section md:py-section-lg">
+        <div class="bg-primary-container border border-primary rounded-sheet p-2xl md:p-section grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+          <div class="lg:col-span-8 flex flex-col gap-lg">
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-primary-container text-balance">Téléchargez l&#39;application Fast dès maintenant</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary-container text-pretty max-w-prose">Disponible pour les passagers (<strong>Fast Taxi</strong>) et les conducteurs (<strong>Fast Champions</strong>). Application légère optimisée pour les réseaux 3G, avec téléchargement APK direct.</p>
+            <div class="flex flex-wrap items-center gap-md">
+              <a href="#google-play" class="inline-flex items-center gap-sm min-h-[52px] px-xl py-md rounded-md bg-secondary text-on-secondary hover:bg-fast-ink-700 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shop</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Disponible sur Google Play</span>
+              </a>
+              <a href="#apk-direct" class="inline-flex items-center gap-sm min-h-[52px] px-xl py-md rounded-md bg-light-surface-container-low text-light-on-surface border border-secondary hover:bg-light-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">android</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Télécharger l&#39;APK sécurisé</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-lg flex flex-col items-center gap-sm w-fit">
+              <!-- QR Code vectoriel léger -->
+              <svg width="132" height="132" viewBox="0 0 24 24" fill="none" class="text-light-on-surface" aria-label="QR Code de téléchargement Fast">
+                <rect x="2" y="2" width="7" height="7" stroke="currentColor" stroke-width="2"></rect>
+                <rect x="4.5" y="4.5" width="2" height="2" fill="currentColor"></rect>
+                <rect x="15" y="2" width="7" height="7" stroke="currentColor" stroke-width="2"></rect>
+                <rect x="17.5" y="4.5" width="2" height="2" fill="currentColor"></rect>
+                <rect x="2" y="15" width="7" height="7" stroke="currentColor" stroke-width="2"></rect>
+                <rect x="4.5" y="17.5" width="2" height="2" fill="currentColor"></rect>
+                <rect x="11" y="3" width="2" height="2" fill="currentColor"></rect>
+                <rect x="11" y="7" width="2" height="2" fill="currentColor"></rect>
+                <rect x="11" y="11" width="2" height="2" fill="currentColor"></rect>
+                <rect x="15" y="11" width="2" height="2" fill="currentColor"></rect>
+                <rect x="19" y="11" width="3" height="2" fill="currentColor"></rect>
+                <rect x="11" y="15" width="2" height="2" fill="currentColor"></rect>
+                <rect x="15" y="15" width="3" height="3" fill="currentColor"></rect>
+                <rect x="19" y="19" width="3" height="3" fill="currentColor"></rect>
+                <rect x="11" y="19" width="2" height="3" fill="currentColor"></rect>
+              </svg>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Scanner pour installer</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Pied de page - 4 colonnes) -->
+    <footer id="a-propos" class="bg-secondary text-on-secondary border-t border-dark-outline">
+      <div class="max-w-7xl mx-auto px-lg md:px-xl py-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2xl">
+        <!-- Colonne 1 (Fast) -->
+        <div class="flex flex-col gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M13 2L4 14H11L10 22L20 10H13L13 2Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span class="font-headline text-headline-lg text-on-secondary">Fast</span>
+          </div>
+          <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Mobilité urbaine sûre, transparente et digitalisée en Afrique de l&#39;Ouest. Zem &amp; Taxi à la demande.</p>
+          <div class="flex items-center gap-md pt-xs">
+            <a href="#whatsapp" class="font-label text-label-sm text-dark-on-surface-variant hover:text-primary transition-colors">WhatsApp</a>
+            <a href="#facebook" class="font-label text-label-sm text-dark-on-surface-variant hover:text-primary transition-colors">Facebook</a>
+            <a href="#linkedin" class="font-label text-label-sm text-dark-on-surface-variant hover:text-primary transition-colors">LinkedIn</a>
+          </div>
+        </div>
+
+        <!-- Colonne 2 (Applications) -->
+        <div class="flex flex-col gap-md">
+          <h3 class="font-headline text-headline-md text-on-secondary">Applications</h3>
+          <ul class="flex flex-col gap-sm font-body text-body-md text-dark-on-surface-variant">
+            <li><a href="#telecharger" class="hover:text-primary transition-colors">Fast Taxi (Passagers)</a></li>
+            <li><a href="#champions" class="hover:text-primary transition-colors">Fast Champions (Chauffeurs)</a></li>
+            <li><a href="#google-play" class="hover:text-primary transition-colors">Google Play Store</a></li>
+            <li><a href="#apk-direct" class="hover:text-primary transition-colors">Téléchargement direct APK</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonne 3 (Entreprise) -->
+        <div class="flex flex-col gap-md">
+          <h3 class="font-headline text-headline-md text-on-secondary">Entreprise</h3>
+          <ul class="flex flex-col gap-sm font-body text-body-md text-dark-on-surface-variant">
+            <li><a href="#a-propos" class="hover:text-primary transition-colors">À propos de Fast</a></li>
+            <li><a href="#partenaires" class="hover:text-primary transition-colors">Partenaires &amp; Entreprises</a></li>
+            <li><a href="#champions" class="hover:text-primary transition-colors">Devenir Champion</a></li>
+            <li><a href="#contact" class="hover:text-primary transition-colors">Contact &amp; Bureaux locaux</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonne 4 (Légal & Conformité) -->
+        <div class="flex flex-col gap-md">
+          <h3 class="font-headline text-headline-md text-on-secondary">Légal &amp; Conformité</h3>
+          <ul class="flex flex-col gap-sm font-body text-body-md text-dark-on-surface-variant">
+            <li><a href="#cgu" class="hover:text-primary transition-colors">Conditions Générales d&#39;Utilisation</a></li>
+            <li><a href="#confidentialite" class="hover:text-primary transition-colors">Politique de Confidentialité</a></li>
+            <li>
+              <a href="#protection-donnees" class="inline-flex items-center gap-xs text-primary hover:underline font-label text-label-lg">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+                <span>Agrément &amp; Protection des Données</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-dark-outline">
+        <div class="max-w-7xl mx-auto px-lg md:px-xl py-lg flex flex-col sm:flex-row items-center justify-between gap-md font-label text-label-sm text-dark-on-surface-variant">
+          <span>© 2026 Fast Mobilité Afrique de l&#39;Ouest. Tous droits réservés.</span>
+          <span>Conformité APDP • ARTCI • CDP • CIL</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
