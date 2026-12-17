@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint .",
-    "clean": "next clean"
+    "dev": "next dev website",
+    "build": "next build website",
+    "start": "next start website",
+    "lint": "eslint -c website/eslint.config.mjs website",
+    "clean": "next clean website"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
