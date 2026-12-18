@@ -8,3 +8,6 @@ coverage/
 !.env.example
 supabase/.temp/
 supabase/functions/.env
+fast-admin/node_modules/
+fast-admin/.svelte-kit/
+fast-admin/build/

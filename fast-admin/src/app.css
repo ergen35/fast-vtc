@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-fast-amber-500: #FFB300;
+  --color-fast-amber-700: #FF8F00;
+  --color-fast-amber-100: #FEF3C7;
+  --color-fast-ink-900: #111827;
+  --color-fast-ink-700: #374151;
+  --color-fast-ink-400: #9CA3AF;
+  --color-fast-surface-light: #F9FAFB;
+  --color-fast-card-light: #FFFFFF;
+  --color-fast-surface-dark: #18181B;
+  --color-fast-emerald-600: #059669;
+  --color-fast-red-600: #DC2626;
+  --color-fast-orange-500: #F97316;
+  --color-fast-blue-600: #2563EB;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-fast-surface-light);
+    color: var(--color-fast-ink-900);
+    font-family: var(--font-sans);
+  }
+}
+
+.tabular-money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Assure un contraste net pour les contrôles Leaflet */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}

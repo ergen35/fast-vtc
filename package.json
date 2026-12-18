@@ -3,10 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev website -p 3000 -H 0.0.0.0",
-    "build": "next build website",
-    "start": "next start website -p 3000 -H 0.0.0.0",
-    "lint": "eslint -c website/eslint.config.mjs website",
+    "postinstall": "npm --prefix fast-admin ci --no-audit --no-fund",
+    "dev": "([ -d fast-admin/node_modules ] || npm --prefix fast-admin ci --no-audit --no-fund) && npm --prefix fast-admin run dev",
+    "dev:website": "next dev website -p 3000 -H 0.0.0.0",
+    "dev:admin": "([ -d fast-admin/node_modules ] || npm --prefix fast-admin ci --no-audit --no-fund) && npm --prefix fast-admin run dev",
+    "build": "([ -d fast-admin/node_modules ] || npm --prefix fast-admin ci --no-audit --no-fund) && npm --prefix fast-admin run build",
+    "build:website": "next build website",
+    "build:admin": "npm --prefix fast-admin run build",
+    "start": "PORT=3000 HOST=0.0.0.0 node fast-admin/build",
+    "start:website": "next start website -p 3000 -H 0.0.0.0",
+    "lint": "([ -d fast-admin/node_modules ] || npm --prefix fast-admin ci --no-audit --no-fund) && npm --prefix fast-admin run check",
+    "lint:website": "eslint -c website/eslint.config.mjs website",
+    "check:admin": "npm --prefix fast-admin run check",
     "clean": "next clean website"
   },
   "dependencies": {
