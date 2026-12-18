@@ -3,42 +3,40 @@ import path from 'node:path';
 import { env } from '$env/dynamic/private';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-let cachedDotEnv: Record<string, string> | null = null;
+let cachedDotEnv: { mtimeMs: number; values: Record<string, string> } | null = null;
 
 function readRootEnvFallback(): Record<string, string> {
-  if (cachedDotEnv) return cachedDotEnv;
-  const out: Record<string, string> = {};
-  const candidates = [
-    path.resolve(process.cwd(), '.env'),
-    path.resolve(process.cwd(), '../.env')
-  ];
-  for (const filePath of candidates) {
-    try {
-      if (!fs.existsSync(filePath)) continue;
-      const raw = fs.readFileSync(filePath, 'utf8');
-      for (const line of raw.split(/\r?\n/)) {
-        const trimmed = line.trim();
-        if (!trimmed || trimmed.startsWith('#')) continue;
-        const eq = trimmed.indexOf('=');
-        if (eq <= 0) continue;
-        const key = trimmed.slice(0, eq).trim();
-        let val = trimmed.slice(eq + 1).trim();
-        if (
-          (val.startsWith('"') && val.endsWith('"')) ||
-          (val.startsWith("'") && val.endsWith("'"))
-        ) {
-          val = val.slice(1, -1);
-        }
-        if (!(key in out) && val) {
-          out[key] = val;
-        }
-      }
-    } catch {
-      // Ignore unreadable env file
+  const filePath = path.resolve(process.cwd(), '.env');
+  try {
+    if (!fs.existsSync(filePath)) return {};
+    const stat = fs.statSync(filePath);
+    if (cachedDotEnv && cachedDotEnv.mtimeMs === stat.mtimeMs) {
+      return cachedDotEnv.values;
     }
+    const out: Record<string, string> = {};
+    const raw = fs.readFileSync(filePath, 'utf8');
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const eq = trimmed.indexOf('=');
+      if (eq <= 0) continue;
+      const key = trimmed.slice(0, eq).trim();
+      let val = trimmed.slice(eq + 1).trim();
+      if (
+        (val.startsWith('"') && val.endsWith('"')) ||
+        (val.startsWith("'") && val.endsWith("'"))
+      ) {
+        val = val.slice(1, -1);
+      }
+      if (!(key in out) && val) {
+        out[key] = val;
+      }
+    }
+    cachedDotEnv = { mtimeMs: stat.mtimeMs, values: out };
+    return out;
+  } catch {
+    return {};
   }
-  cachedDotEnv = out;
-  return out;
 }
 
 function getServerVar(name: string): string {

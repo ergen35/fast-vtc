@@ -8,9 +8,6 @@ const config = {
     adapter: adapter({
       out: 'build'
     }),
-    env: {
-      dir: '..'
-    },
     csrf: {
       trustedOrigins: ['*']
     }

@@ -1,11 +1,14 @@
 node_modules/
 .next/
+website/node_modules/
 website/.next/
 coverage/
 .DS_Store
 *.log
 .env*
 !.env.example
+!website/.env.example
+!fast-admin/.env.example
 supabase/.temp/
 supabase/functions/.env
 fast-admin/node_modules/
