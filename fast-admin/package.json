@@ -25,6 +25,7 @@
   "dependencies": {
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.49.1",
+    "@sveltejs/adapter-vercel": "^6.3.5",
     "leaflet": "^1.9.4",
     "lucide-svelte": "^0.475.0"
   }
