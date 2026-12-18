@@ -3,7 +3,6 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  envDir: '..',
   plugins: [tailwindcss(), sveltekit()],
   server: {
     host: '0.0.0.0',
