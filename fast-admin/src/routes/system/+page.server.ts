@@ -1,7 +1,9 @@
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { createAdminServiceClient, logAdminAudit } from '$lib/server/supabase';
-import { ADMIN_ROLES, canAccessModule } from '$lib/types';
+import { ADMIN_ROLES, canAccessModule, isAdminRole } from '$lib/types';
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const load: PageServerLoad = async ({ locals, url }) => {
   const admin = locals.adminProfile;
@@ -101,19 +103,27 @@ export const actions: Actions = {
       return fail(400, { error: authErr?.message || 'Impossible de créer le compte.' });
     }
 
-    const { error: profErr } = await serviceClient
+    const { data: upserted, error: profErr } = await serviceClient
       .from('profiles')
-      .update({
-        role,
-        full_name: fullName,
-        phone,
-        city_id: cityId,
-        is_active: true
-      })
-      .eq('id', created.user.id);
+      .upsert(
+        {
+          id: created.user.id,
+          role,
+          full_name: fullName,
+          phone,
+          city_id: cityId,
+          is_active: true
+        },
+        { onConflict: 'id' }
+      )
+      .select('id, role, is_active')
+      .single();
 
-    if (profErr) {
-      return fail(400, { error: profErr.message });
+    if (profErr || !upserted || upserted.role !== role) {
+      await serviceClient.auth.admin.deleteUser(created.user.id);
+      return fail(400, {
+        error: profErr?.message || "Échec d'attribution du rôle administrateur. Compte annulé."
+      });
     }
 
     await logAdminAudit({
@@ -135,11 +145,14 @@ export const actions: Actions = {
     }
 
     const formData = await request.formData();
-    const memberId = String(formData.get('member_id') ?? '');
+    const memberId = String(formData.get('member_id') ?? '').trim();
     const role = String(formData.get('role') ?? '');
     const cityId = String(formData.get('city_id') ?? '').trim() || null;
     const isActive = formData.get('is_active') === 'on';
 
+    if (!UUID_RE.test(memberId)) {
+      return fail(400, { error: 'Identifiant membre invalide.' });
+    }
     if (!ADMIN_ROLES.includes(role as (typeof ADMIN_ROLES)[number])) {
       return fail(400, { error: 'Rôle invalide.' });
     }
@@ -167,6 +180,60 @@ export const actions: Actions = {
     });
 
     return { success: true, message: 'Droits administrateur mis à jour.' };
+  },
+
+  deleteAdminMember: async ({ locals, request, getClientAddress }) => {
+    const admin = locals.adminProfile;
+    if (!admin || admin.role !== 'ADMIN_SUPER' || !canAccessModule(admin.role, 'system')) {
+      return fail(403, { error: 'Seul un Super Admin peut supprimer un accès administrateur.' });
+    }
+
+    const formData = await request.formData();
+    const memberId = String(formData.get('member_id') ?? '').trim();
+
+    if (!UUID_RE.test(memberId)) {
+      return fail(400, { error: 'Identifiant membre invalide.' });
+    }
+    if (memberId === admin.id) {
+      return fail(400, { error: 'Vous ne pouvez pas supprimer votre propre compte Super Admin.' });
+    }
+
+    const serviceClient = createAdminServiceClient();
+    const { data: existing, error: fetchErr } = await serviceClient
+      .from('profiles')
+      .select('id, full_name, phone, role')
+      .eq('id', memberId)
+      .maybeSingle();
+
+    if (fetchErr || !existing) {
+      return fail(404, { error: 'Compte administrateur introuvable.' });
+    }
+    if (!isAdminRole(existing.role)) {
+      return fail(400, { error: 'Ce profil ne correspond pas à un membre administrateur.' });
+    }
+
+    const { error: delErr } = await serviceClient.auth.admin.deleteUser(memberId);
+    if (delErr) {
+      return fail(500, { error: delErr.message });
+    }
+
+    await logAdminAudit({
+      actorId: admin.id,
+      action: 'ADMIN_TEAM_DELETE',
+      targetTable: 'profiles',
+      targetId: memberId,
+      oldData: {
+        full_name: existing.full_name,
+        phone: existing.phone,
+        role: existing.role
+      },
+      ipAddress: getClientAddress()
+    });
+
+    return {
+      success: true,
+      message: `Compte administrateur ${existing.full_name || existing.phone} supprimé.`
+    };
   },
 
   updateLeadStatus: async ({ locals, request, getClientAddress }) => {

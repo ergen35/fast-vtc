@@ -14,6 +14,26 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && desc.get && !desc.set && desc.configurable) {
+            var current = desc.get.call(window);
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: desc.enumerable,
+              get: function () {
+                return current;
+              },
+              set: function (next) {
+                current = next;
+              }
+            });
+          }
+        } catch (_e) {}
+      })();
+    </script>
     %sveltekit.head%
   </head>
   <body class="bg-fast-surface-light text-fast-ink-900 font-sans antialiased selection:bg-fast-amber-100 selection:text-fast-ink-900">

@@ -1,11 +1,12 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import { Briefcase, Shield, UserPlus } from 'lucide-svelte';
+  import { Briefcase, Shield, Trash2, UserPlus } from 'lucide-svelte';
   import Button from '$lib/components/Button.svelte';
   import StatusBadge from '$lib/components/StatusBadge.svelte';
   import { ADMIN_ROLES, formatDateTime, ROLE_LABELS } from '$lib/types';
 
   let { data, form } = $props();
+  let confirmDeleteId = $state<string | null>(null);
 </script>
 
 <div class="flex flex-col gap-6">
@@ -39,8 +40,7 @@
 
       <div class="divide-y divide-neutral-200">
         {#each data.team as member}
-          <form method="POST" action="?/updateAdminMember" use:enhance class="p-4 flex flex-wrap items-center justify-between gap-3">
-            <input type="hidden" name="member_id" value={member.id} />
+          <div class="p-4 flex flex-wrap items-center justify-between gap-3">
             <div class="min-w-[180px]">
               <div class="font-semibold text-[14px] text-fast-ink-900">
                 {member.full_name || 'Administrateur'}
@@ -52,27 +52,72 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <select name="role" value={member.role} class="min-h-[36px] px-2.5 rounded-lg border border-neutral-300 text-[13px] bg-white">
-                {#each ADMIN_ROLES as r}
-                  <option value={r}>{ROLE_LABELS[r]}</option>
-                {/each}
-              </select>
+              <form method="POST" action="?/updateAdminMember" use:enhance class="flex flex-wrap items-center gap-2">
+                <input type="hidden" name="member_id" value={member.id} />
 
-              <select name="city_id" value={member.city_id ?? ''} class="min-h-[36px] px-2.5 rounded-lg border border-neutral-300 text-[13px] bg-white">
-                <option value="">Toutes villes</option>
-                {#each data.cities as c}
-                  <option value={c.id}>{c.name}</option>
-                {/each}
-              </select>
+                <select name="role" value={member.role} class="min-h-[36px] px-2.5 rounded-lg border border-neutral-300 text-[13px] bg-white">
+                  {#each ADMIN_ROLES as r}
+                    <option value={r}>{ROLE_LABELS[r]}</option>
+                  {/each}
+                </select>
 
-              <label class="inline-flex items-center gap-1.5 text-[13px] font-medium">
-                <input type="checkbox" name="is_active" checked={member.is_active} class="accent-fast-amber-500" />
-                Actif
-              </label>
+                <select name="city_id" value={member.city_id ?? ''} class="min-h-[36px] px-2.5 rounded-lg border border-neutral-300 text-[13px] bg-white">
+                  <option value="">Toutes villes</option>
+                  {#each data.cities as c}
+                    <option value={c.id}>{c.name}</option>
+                  {/each}
+                </select>
 
-              <Button type="submit" variant="ghost" size="sm">Enregistrer</Button>
+                <label class="inline-flex items-center gap-1.5 text-[13px] font-medium">
+                  <input type="checkbox" name="is_active" checked={member.is_active} class="accent-fast-amber-500" />
+                  Actif
+                </label>
+
+                <Button type="submit" variant="ghost" size="sm">Enregistrer</Button>
+              </form>
+
+              {#if member.id !== data.currentAdminId}
+                {#if confirmDeleteId === member.id}
+                  <form
+                    method="POST"
+                    action="?/deleteAdminMember"
+                    use:enhance={() => {
+                      return async ({ update }) => {
+                        confirmDeleteId = null;
+                        await update();
+                      };
+                    }}
+                    class="inline-flex items-center gap-1.5"
+                  >
+                    <input type="hidden" name="member_id" value={member.id} />
+                    <button
+                      type="submit"
+                      class="min-h-[36px] px-2.5 rounded-lg bg-fast-red-600 text-white text-[12px] font-semibold hover:opacity-90 cursor-pointer"
+                    >
+                      Confirmer
+                    </button>
+                    <button
+                      type="button"
+                      onclick={() => (confirmDeleteId = null)}
+                      class="min-h-[36px] px-2.5 rounded-lg border border-neutral-300 text-[12px] font-medium text-fast-ink-700 hover:bg-neutral-50 cursor-pointer"
+                    >
+                      Annuler
+                    </button>
+                  </form>
+                {:else}
+                  <button
+                    type="button"
+                    onclick={() => (confirmDeleteId = member.id)}
+                    title="Supprimer cet administrateur"
+                    aria-label="Supprimer {member.full_name || member.phone}"
+                    class="min-h-[36px] px-2.5 rounded-lg border border-red-200 text-fast-red-600 hover:bg-red-50 transition-colors cursor-pointer inline-flex items-center justify-center"
+                  >
+                    <Trash2 class="w-4 h-4" aria-hidden="true" />
+                  </button>
+                {/if}
+              {/if}
             </div>
-          </form>
+          </div>
         {/each}
       </div>
     </div>

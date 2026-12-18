@@ -60,11 +60,15 @@ export const handle: Handle = async ({ event, resolve }) => {
   event.locals.adminProfile = null;
 
   if (user) {
-    const { data: profile } = await event.locals.supabase
+    const { data: profile, error: profileError } = await event.locals.supabase
       .from('profiles')
       .select('id, phone, full_name, role, city_id, is_active')
       .eq('id', user.id)
       .maybeSingle();
+
+    if (profileError) {
+      console.error('[hooks] Profile lookup failed:', profileError.message);
+    }
 
     if (profile && profile.is_active && isAdminRole(profile.role)) {
       event.locals.adminProfile = profile as AdminProfile;

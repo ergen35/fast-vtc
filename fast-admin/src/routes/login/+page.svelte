@@ -35,12 +35,28 @@
     {#if data.unauthorized}
       <div
         role="alert"
-        class="rounded-lg border border-red-200 bg-red-50 p-3 text-[13px] text-fast-red-600 flex items-start gap-2"
+        class="rounded-lg border border-red-200 bg-red-50 p-3 text-[13px] text-fast-red-600 flex flex-col gap-2"
       >
-        <ShieldAlert class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-        <span>
-          Votre session ({data.currentUserEmail ?? 'utilisateur'}) ne dispose pas d'un rôle administrateur actif.
-        </span>
+        <div class="flex items-start gap-2">
+          <ShieldAlert class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+          <span>
+            {#if data.signedOutUnauthorized}
+              La session ({data.currentUserEmail ?? 'utilisateur'}) ne dispose pas d'un rôle administrateur actif et a été déconnectée.
+            {:else}
+              Votre session ({data.currentUserEmail ?? 'utilisateur'}) ne dispose pas d'un rôle administrateur actif.
+            {/if}
+          </span>
+        </div>
+        {#if data.sessionActive}
+          <form method="POST" action="?/signOut" use:enhance class="flex justify-end">
+            <button
+              type="submit"
+              class="px-2.5 py-1 rounded-md border border-red-300 bg-white text-[12px] font-semibold text-fast-red-600 hover:bg-red-100 cursor-pointer"
+            >
+              Réinitialiser la session
+            </button>
+          </form>
+        {/if}
       </div>
     {/if}
 
@@ -82,8 +98,13 @@
         }}
         class="flex flex-col gap-4"
       >
-        <div class="rounded-lg bg-fast-amber-100 p-3 text-[13px] text-fast-ink-900">
-          Aucun Super Admin détecté en base. Créez le premier compte administrateur pour déverrouiller la console.
+        <div class="rounded-lg bg-fast-amber-100 p-3 text-[13px] text-fast-ink-900 flex flex-col gap-1">
+          <span>
+            Aucun Super Admin actif détecté en base. Créez le premier compte administrateur pour déverrouiller la console.
+          </span>
+          <span class="text-[12px] text-fast-ink-700">
+            Les droits Super Admin sont stockés dans le profil Fast (<code>ADMIN_SUPER</code>), indépendamment du champ interne <code>is_super_admin</code> de Supabase Auth.
+          </span>
         </div>
 
         <div class="flex flex-col gap-1.5">

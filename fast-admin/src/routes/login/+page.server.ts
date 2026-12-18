@@ -8,18 +8,33 @@ export const load: PageServerLoad = async ({ locals, url }) => {
   const { count } = await adminClient
     .from('profiles')
     .select('id', { count: 'exact', head: true })
-    .eq('role', 'ADMIN_SUPER');
+    .eq('role', 'ADMIN_SUPER')
+    .eq('is_active', true);
 
   const unauthorized = url.searchParams.get('error') === 'unauthorized';
+  const currentUserEmail = locals.user?.email ?? null;
+  let signedOutUnauthorized = false;
+
+  if (unauthorized && locals.user && !locals.adminProfile) {
+    await locals.supabase.auth.signOut();
+    signedOutUnauthorized = true;
+  }
 
   return {
     hasSuperAdmin: (count ?? 0) > 0,
     unauthorized,
-    currentUserEmail: locals.user?.email ?? null
+    signedOutUnauthorized,
+    sessionActive: Boolean(locals.user) && !signedOutUnauthorized,
+    currentUserEmail
   };
 };
 
 export const actions: Actions = {
+  signOut: async ({ locals }) => {
+    await locals.supabase.auth.signOut();
+    throw redirect(303, '/login');
+  },
+
   login: async ({ request, locals }) => {
     const form = await request.formData();
     const email = String(form.get('email') ?? '').trim();
@@ -29,18 +44,20 @@ export const actions: Actions = {
       return fail(400, { mode: 'login', error: 'Email et mot de passe requis.' });
     }
 
+    await locals.supabase.auth.signOut();
+
     const { data, error } = await locals.supabase.auth.signInWithPassword({ email, password });
     if (error || !data.user) {
       return fail(401, { mode: 'login', error: 'Identifiants invalides.' });
     }
 
-    const { data: profile } = await locals.supabase
+    const { data: profile, error: profileErr } = await locals.supabase
       .from('profiles')
       .select('role, is_active')
       .eq('id', data.user.id)
       .maybeSingle();
 
-    if (!profile || !profile.is_active || !isAdminRole(profile.role)) {
+    if (profileErr || !profile || !profile.is_active || !isAdminRole(profile.role)) {
       await locals.supabase.auth.signOut();
       return fail(403, {
         mode: 'login',
@@ -65,11 +82,14 @@ export const actions: Actions = {
       });
     }
 
+    await locals.supabase.auth.signOut();
+
     const adminClient = createAdminServiceClient();
     const { count } = await adminClient
       .from('profiles')
       .select('id', { count: 'exact', head: true })
-      .eq('role', 'ADMIN_SUPER');
+      .eq('role', 'ADMIN_SUPER')
+      .eq('is_active', true);
 
     if ((count ?? 0) > 0) {
       return fail(403, {
@@ -92,19 +112,35 @@ export const actions: Actions = {
       });
     }
 
-    const { error: updateErr } = await adminClient
+    const { data: upsertedProfile, error: upsertErr } = await adminClient
       .from('profiles')
-      .update({
-        role: 'ADMIN_SUPER',
-        full_name: fullName,
-        phone,
-        is_active: true
-      })
-      .eq('id', created.user.id);
+      .upsert(
+        {
+          id: created.user.id,
+          role: 'ADMIN_SUPER',
+          full_name: fullName,
+          phone,
+          is_active: true
+        },
+        { onConflict: 'id' }
+      )
+      .select('id, role, is_active')
+      .single();
 
-    if (updateErr) {
-      return fail(500, { mode: 'bootstrap', error: updateErr.message });
+    if (upsertErr || !upsertedProfile || upsertedProfile.role !== 'ADMIN_SUPER' || !upsertedProfile.is_active) {
+      // Rollback atomique : évite de laisser un compte Auth sans rôle ADMIN_SUPER
+      await adminClient.auth.admin.deleteUser(created.user.id).catch(() => {});
+      return fail(500, {
+        mode: 'bootstrap',
+        error:
+          upsertErr?.message ??
+          "Échec de l'attribution du rôle ADMIN_SUPER. Le compte temporaire a été annulé, veuillez réessayer."
+      });
     }
+
+    await adminClient
+      .from('wallets')
+      .upsert({ user_id: created.user.id, balance_xof: 0, credit_limit_xof: 0 }, { onConflict: 'user_id', ignoreDuplicates: true });
 
     await logAdminAudit({
       actorId: created.user.id,
@@ -115,7 +151,14 @@ export const actions: Actions = {
       ipAddress: getClientAddress()
     });
 
-    await locals.supabase.auth.signInWithPassword({ email, password });
+    const { error: signInErr } = await locals.supabase.auth.signInWithPassword({ email, password });
+    if (signInErr) {
+      return fail(401, {
+        mode: 'login',
+        error: `Compte Super Admin créé, mais connexion automatique impossible : ${signInErr.message}`
+      });
+    }
+
     throw redirect(303, '/');
   }
 };
